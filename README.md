@@ -1,6 +1,6 @@
 ### StudDFT
 
-This is the new release (v.1.70.1) of scientific-educational quantum chemistry program StudDFT.
+This is the new release (v.1.72.1) of scientific-educational quantum chemistry program StudDFT.
 
 Older StudDFT versions are stored as well for the compatibility with the original article: 
 S.K. Ignatov "StudDFT: A compact quantum chemistry program for educational and research purposes", Zhurn.Fiz.Khimii (rus.), (accepted in June, 2026)

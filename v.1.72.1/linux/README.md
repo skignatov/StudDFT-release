@@ -11,23 +11,23 @@ Linux (Ubuntu 22) version, compiled with gfortran v.11, static build with OpenLA
 - Analytical energy gradients and Hessians
 - Energy level smearing for better SCF convergence
 - RI-DFT, TD-DFT, CDFT, RT-TDDFT, Ehrenfest MD (FullEdition)
-Full features list see in `StudDFT_Short_Manual_<version>.pdf`
+Full features list see in `StudDFT_User_Manual_<version>.pdf`
 
 ## Start calculations (Linux)
 
 1. Download StudDFT archive from github to your current directory. In your browser, click on tar.gz file to get inside and then click the button 'Download raw file'. 
    From the linux console, you can use wget (or curl) command with 'raw github address':
 
-    `wget https://github.com/skignatov/StudDFT-release/raw/refs/heads/main/v.1.29.8/linux/studdft_v1_29_8-FE-openblas_static.tar.gz`
+    `wget https://github.com/skignatov/StudDFT-release/raw/refs/heads/main/v.1.72.1/linux/studdft-1.72.1_FE_openblas_static_cpu.tar.gz`
 
 2.  Untar the archive to the specified `existing` directory (e.g. to /home/student):
 
-    `tar -xzvf studdft_v1_29_8-FE-openblas_static.tar.gz -C /home/student`
+    `tar -xzvf studdft-1.72.1_FE_openblas_static_cpu.tar.gz -C /home/student`
 
-     The directory /home/student/studdft_v1_29_8-openblas_static will appear. 
+     The directory /home/student/studdft-1.72.1_FE_openblas_static_cpu will appear. 
      You can rename it to the shorter name if you wish:
 
-    `mv /home/student/studdft_v1_29_8-openblas_static  /home/student/studdft`
+    `mv /home/student/studdft-1.72.1_FE_openblas_static_cpu  /home/student/studdft`
 
 3. Go to the new directory and add the execute permissions for two files: studdft (the program executable itself) and sdft (the running script):
 
@@ -62,7 +62,7 @@ Full features list see in `StudDFT_Short_Manual_<version>.pdf`
       `set OMP_STACKSIZE=64M`       <-- set reasonable OMP stack size (32M, 64M, 128M ...)
 
 ## Documentation
-See `StudDFT_Short_Manual_<version>.pdf` for the keyword list of StudDFT.
+See `StudDFT_User_Manual_<version>.pdf` for the keyword list of StudDFT.
 See `../docs/` for additional documentation.
 See `../examples/` for sample inputs.
 Download and unpack `tests` to check the test results for 50+ molecules with various methods.

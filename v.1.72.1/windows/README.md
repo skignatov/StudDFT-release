@@ -5,9 +5,9 @@ Scientific-educational quantum chemistry program implementing HF and DFT
 Hessians. Written in Fortran 2008, built with Intel Fortran.
 Parallelization with OpenMP. Current build is StudDFT.exe, release x64 for Win7/10/11
 
-NOTE: older StudDFT version 0.82.1 is placed in the root directory for the compatibility with the original article: 
+NOTE: older StudDFT versions are placed in the directory old_versions for the compatibility with the original article: 
 S.K. Ignatov "StudDFT: A compact quantum chemistry program for educational and research purposes", Zhurn.Fiz.Khimii (rus.), (accepted in June, 2026)
-Version 1.29.8 is the newer release having much more capabilities and appropriate corrections. See `StudDFT_Short_Manual_<version>.pdf` for new capabilities.
+The curent version has much more capabilities and appropriate corrections. See `StudDFT_Short_Manual_<version>.pdf` for new capabilities.
 
 ## Features
 - RHF/UHF, RKS/UKS, MP2/UMP2/PUMP2 calculations
@@ -16,6 +16,7 @@ Version 1.29.8 is the newer release having much more capabilities and appropriat
 - SP energy, geometry optimization, frequency calculations, PES scanning
 - Analytical energy gradients and Hessians
 - RI-DFT, TD-DFT, CDFT, RT-TDDFT, Ehrenfest MD (FullEdition)
+- Symmetry analysis and keeping symmetry during optimization
 
 ## Start calculations (Windows)
 

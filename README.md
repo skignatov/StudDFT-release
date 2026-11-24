@@ -6,7 +6,7 @@ Older StudDFT versions are stored as well for the compatibility with the origina
 S.K. Ignatov "StudDFT: A compact quantum chemistry program for educational and research purposes", Zhurn.Fiz.Khimii (rus.), (accepted in June, 2026)
 
 
-### Features (see full list in StudDFT_Short_Manual_<version>.pdf)
+### Features (see full list in StudDFT_User_Manual_<version>.pdf)
 - RHF/UHF, RKS/UKS, MP2/UMP2/PUMP2 calculations
 - LDA, GGA, hybrid-GGA, meta-GGA, range-separated-hybrid-GGA (SVWN, BLYP, BP86, BPW91, PBE, PBE0, B3LYP, r2SCAN, WB97X, WB97XD)
 - Cartesian and spherical basis sets with optional ECPs

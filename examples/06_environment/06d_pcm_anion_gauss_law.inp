@@ -28,5 +28,5 @@
 %job     energy
 %pcm     cpcm     ! v0.74+ default is iefpcm; v0.73 tests pin cpcm explicitly
 %solvent water
-%geom angstrom
+%geo
 F  0.000000   0.000000   0.000000

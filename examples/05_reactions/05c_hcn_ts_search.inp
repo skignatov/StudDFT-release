@@ -30,8 +30,9 @@
 %hess_method  analytical
 %ts_mode 1
 %geom_maxiter 80
-%geom angstrom
+%geo
 C   -0.55  -0.20   0.00
 N    0.55  -0.20   0.00
 H    0.00   0.95   0.00
-*end
+
+

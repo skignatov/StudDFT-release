@@ -16,7 +16,7 @@
 %eh_dt   5.0
 %eh_esub 24
 %eh_print_every 20
-%geom angstrom
+%geo
 H 0.0 0.0 0.0
 H 0.0 0.0 0.75659070
-*end
+

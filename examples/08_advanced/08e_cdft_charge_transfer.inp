@@ -37,7 +37,7 @@ LiDonor  1  charge  +0.38
 %rt_gamma 0.015
 %rt_pc_maxiter 4
 %rt_print_every 500
-%geom angstrom
+%geo
 Li   0.0000   0.0000   1.85
 F    0.0000   0.0000  -2.00
 C    0.6695   0.0000   0.00

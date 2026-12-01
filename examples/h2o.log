@@ -1,0 +1,429 @@
+
+ =======================================================
+                     S t u d D F T
+          Educational Quantum Chemistry Program
+                Version 1.87.0 (2026-11-30)
+                     Full Edition
+ =======================================================
+  HF / DFT / MP2  |  RHF/UHF  |  RKS/UKS  |  ECP
+  Geometry Optimization  |  Hessian & Frequencies
+ =======================================================
+
+ Date:01/12/2026                        Time:23:44:25.94
+
+ Host           : Q10
+ Work directory : D:\Projects\StudDFT\StudDFT-release\examples
+ OpenMP enabled:   6 threads (OMP_NUM_THREADS)
+
+ --- Section 1: Input & Setup ---
+
+ Reading input from: h2o.inp
+
+ --- Input file echo ---------------------------------------
+   | %method hf
+   | %basis  sto-3g
+   | %job    opt
+   | %geo
+   | H1
+   | O2 H1 0.95
+   | H3 O2 0.95 H1  104.5
+   | 
+   | 
+ -----------------------------------------------------------
+
+ Input parsed successfully.
+
+   Job type:         Optimization
+   Method:           hf
+   Basis set:        sto-3g
+   Spin treatment:   Restricted
+   Charge:              0
+   Multiplicity:        1
+   Atoms:               3
+   Angular functions: Cartesian
+   SCF converger:    DIIS
+   SCF max iter:        150
+   SCF level shift:  AUTO  (activates 0.2 Ha after 100 non-converged iters)
+   Geom max iter:        50
+   Initial Hessian:  diag  (Lindh diagonal model)
+
+   Molecular Geometry (Angstroems):
+   -----------------------------------------------
+    Atom      X            Y            Z
+   -----------------------------------------------
+    H1         0.00000000   0.00000000   0.00000000
+    O2         0.00000000   0.00000000   0.95000000
+    H3         0.91974026   0.00000000   1.18786100
+
+   Input Z-matrix:
+   %gz
+   H1      
+   O2       H1          0.950000
+   H3       O2          0.950000 H1          104.5000
+
+   Memory budget  : 3.53 GiB (85 % of the 4.15 GiB available: GlobalMemoryStatusEx AvailPhys; %maxmem sets it)
+
+ Setting up method...
+   Functional:       HF
+   Class:            Hartree-Fock
+   HF exchange:      100.00 %
+
+ Building molecule...
+   Molecule built successfully.
+
+ =============================================
+  MOLECULE SUMMARY
+ =============================================
+   Number of atoms:            3
+   Number of shells:           5
+   Cartesian basis fns:        7
+   Primitive Gaussians:       15
+   Total electrons:           10
+   Alpha electrons:            5
+   Beta electrons:             5
+   Charge:                   0
+   Multiplicity:             1
+
+   Shell details:
+   Shell  Atom  L  NPrim  NBF  IBF_start
+   -----------------------------------------------
+       1     1   s     3    1       1
+       2     2   s     3    1       2
+       3     2   s     3    1       3
+       4     2   p     3    3       4
+       5     3   s     3    1       7
+ =============================================
+   Point group: C2v   (atom-match deviation  3.16E-16 bohr)
+
+ --- ERI kernels: per-class HRR dispatch (auto, v0.95.0)
+     quartet routing: 100.0 % contraction-first,   0.0 % per-primitive (by class census)
+   SCF density test: max|dP| <  1.0E-05 (the default for energies and optimizations since 1.56.0; %scf_ptol 1e-6 as before)
+
+ Initializing precomputed tables...
+   Precomputed tables initialized.
+     LMAX_WORK     =   6
+     BOYS_NMAX     =  28
+     BOYS_NGRID    =   5000
+     TABLE_SIZE    =   58
+
+ =======================================================
+  Section 1 complete. Ready for integral evaluation.
+  Section 1 time:      0.000 s
+    input    0.00, GPU backend    0.00, molecule    0.00, RI-J setup    0.00, rest    0.00
+    data files (basis sets, ECPs): 1 read from disk, 15 requests
+ =======================================================
+
+ --- Section 2: One-Electron Integrals ---
+
+   Computing overlap integrals (S)...
+     S trace     =     7.0000000000
+     S max |el|  =     1.0000000000
+     S min diag  =     1.0000000000
+     S max diag  =     1.0000000000
+   Computing kinetic energy integrals (T)...
+     T trace     =    38.9169309691
+     T max |el|  =    29.0031999455
+     T min diag  =     0.7597047370
+     T max diag  =    29.0031999455
+   Computing nuclear attraction integrals (V)...
+     V trace     =  -113.8483998253
+     V max |el|  =    61.7325121915
+     V min diag  =   -61.7325121915
+     V max diag  =    -5.8666841574
+   Assembling H_core = T + V_nuc...
+     H trace     =   -74.9314688562
+     H max |el|  =    32.7293122460
+     H min diag  =   -32.7293122460
+     H max diag  =    -5.1069794204
+
+   --- Matrix: S (overlap) ---
+       1.0000000   0.0549219   0.4795949   0.0000000   0.0000000  -0.3959373   0.2560101
+       0.0549219   1.0000000   0.2367039   0.0000000   0.0000000   0.0000000   0.0549219
+       0.4795949   0.2367039   1.0000000   0.0000000   0.0000000   0.0000000   0.4795949
+       0.0000000   0.0000000   0.0000000   1.0000000   0.0000000   0.0000000   0.3833258
+       0.0000000   0.0000000   0.0000000   0.0000000   1.0000000   0.0000000   0.0000000
+      -0.3959373   0.0000000   0.0000000   0.0000000   0.0000000   1.0000000   0.0991348
+       0.2560101   0.0549219   0.4795949   0.3833258   0.0000000   0.0991348   1.0000000
+
+   --- Matrix: T (kinetic) ---
+       0.7597047  -0.0019655   0.1321321   0.0000000   0.0000000  -0.2898420   0.0094583
+      -0.0019655  29.0031999  -0.1680109   0.0000000   0.0000000   0.0000000  -0.0019655
+       0.1321321  -0.1680109   0.8081280   0.0000000   0.0000000   0.0000000   0.1321321
+       0.0000000   0.0000000   0.0000000   2.5287312   0.0000000   0.0000000   0.2806099
+       0.0000000   0.0000000   0.0000000   0.0000000   2.5287312   0.0000000   0.0000000
+      -0.2898420   0.0000000   0.0000000   0.0000000   0.0000000   2.5287312   0.0725706
+       0.0094583  -0.0019655   0.1321321   0.2806099   0.0000000   0.0725706   0.7597047
+
+   --- Matrix: V (nuclear) ---
+      -5.8666842  -1.7786139  -3.9206053  -0.0590048   0.0000000   2.9250269  -1.6521672
+      -1.7786139 -61.7325122  -7.4467812  -0.0152578   0.0000000   0.0118138  -1.7786139
+      -3.9206053  -7.4467812 -10.1505414  -0.1789809   0.0000000   0.1385818  -3.9206053
+      -0.0590048  -0.0152578  -0.1789809 -10.1117262   0.0000000  -0.0308110  -2.8466315
+       0.0000000   0.0000000   0.0000000   0.0000000  -9.9925889   0.0000000   0.0000000
+       2.9250269   0.0118138   0.1385818  -0.0308110   0.0000000 -10.1276628  -0.6752429
+      -1.6521672  -1.7786139  -3.9206053  -2.8466315   0.0000000  -0.6752429  -5.8666842
+
+   --- Matrix: H_core (T+V) ---
+      -5.1069794  -1.7805794  -3.7884732  -0.0590048   0.0000000   2.6351849  -1.6427089
+      -1.7805794 -32.7293122  -7.6147921  -0.0152578   0.0000000   0.0118138  -1.7805794
+      -3.7884732  -7.6147921  -9.3424135  -0.1789809   0.0000000   0.1385818  -3.7884732
+      -0.0590048  -0.0152578  -0.1789809  -7.5829950   0.0000000  -0.0308110  -2.5660217
+       0.0000000   0.0000000   0.0000000   0.0000000  -7.4638577   0.0000000   0.0000000
+       2.6351849   0.0118138   0.1385818  -0.0308110   0.0000000  -7.5989316  -0.6026722
+      -1.6427089  -1.7805794  -3.7884732  -2.5660217   0.0000000  -0.6026722  -5.1069794
+
+ =======================================================
+  Section 2 complete. S, T, V, H_core computed.
+  Section 2 time:      0.000 s
+ =======================================================
+
+ --- Section 5: Geometry Optimization ---
+   SCF initial guess: core Hamiltonian
+   Internal Coordinates Summary
+   ================================================
+   Total internal coordinates:      3
+   Bonds:                           2
+   Angles:                          1
+   Dihedrals:                       0
+   ================================================
+   Bonds (bohr):
+       1 -   2  R =   1.795240
+       2 -   3  R =   1.795240
+   Angles (degrees):
+       1 -   2 -   3  theta =   104.5000
+   Initial Hessian: Lindh diagonal model
+
+   Geometry Optimization (RFO / Internal Coordinates)
+   =========================================================================
+                                     max|g|    rms(g)    max|dx|   rms(dx)
+   Stopping criteria:              4.50E-04  3.00E-04   1.80E-03  1.20E-03
+   Point group C2v kept (4 operations): gradients and geometries symmetrized
+   (%opt_symmetry off lifts this: Jahn-Teller distortions, lower-symmetry minima)
+   Starting geometry symmetric to  8.69E-17 bohr: kept as given
+   =========================================================================
+   --- Step    1 ---
+   Conventional SCF:        120 shell quartets,        0.0 MB
+     ERI precompute:   6 OpenMP threads
+     ERI throughput:          0 quartets/s  (  6 threads,     0.000 s)
+   Level shift mode: AUTO  (will activate 0.20 Ha if not converged in 100 iters)
+   DIIS: pruned  2 oldest vector(s) (B cond ratio   5.213E+006)
+   DIIS: pruned  3 oldest vector(s) (B cond ratio   2.794E+007)
+   DIIS: pruned  4 oldest vector(s) (B cond ratio   3.617E+008)
+   DIIS: pruned  5 oldest vector(s) (B cond ratio   3.167E+005)
+   Checkpoint written: h2o.chk
+   SCF converged in    9 iter  (dE= 2.842E-14, dP= 1.592E-08, |g|= 1.395E-08)
+     ERI gradient:   6 threads,     15 bra pairs
+   Step time      0.0 s: SCF      0.0, gradient     0.0 s
+
+   OptStep     Energy       dE       max|g|    rms(g)    max|dx|   rms(dx)
+    1      -74.96174688  -7.50E+01  5.87E-02  3.40E-02  0.00E+00  0.00E+00
+                                      no        no        yes       yes
+     [geo0001]
+     H1          0.00000000    0.00000000    0.00000000
+     O2          0.00000000    0.00000000    0.95000000
+     H3          0.91974026    0.00000000    1.18786100
+
+   --- Step    2 ---
+   SCF start: the 5 orbitals of the last step orthonormalized (C^T S C 0.980 - 1.019),      10.00000 electrons at this geometry (N = 10)
+   Conventional SCF:        120 shell quartets,        0.0 MB
+     ERI precompute:   6 OpenMP threads
+     ERI throughput:          0 quartets/s  (  6 threads,     0.000 s)
+   Level shift mode: AUTO  (will activate 0.20 Ha if not converged in 100 iters)
+   DIIS: pruned  1 oldest vector(s) (B cond ratio   4.813E+005)
+   DIIS: pruned  2 oldest vector(s) (B cond ratio   4.706E+007)
+   DIIS: pruned  3 oldest vector(s) (B cond ratio   1.187E+009)
+   SCF converged in    7 iter  (dE=-2.501E-12, dP= 1.724E-08, |g|= 2.816E-08)
+     ERI gradient:   6 threads,     15 bra pairs
+   Step time      0.0 s: SCF      0.0, gradient     0.0 s
+
+   OptStep     Energy       dE       max|g|    rms(g)    max|dx|   rms(dx)
+    2      -74.96562833  -3.88E-03  1.26E-02  7.27E-03  5.68E-02  3.36E-02
+                                      no        no        no        no 
+     [geo0002]
+     H1          0.00371765   -0.00000000   -0.02625647
+     O2         -0.03006861   -0.00000000    0.97328161
+     H3          0.94609122    0.00000000    1.19083587
+
+   --- Step    3 ---
+   SCF start: the 5 orbitals of the last step orthonormalized (C^T S C 0.994 - 1.010),      10.00000 electrons at this geometry (N = 10)
+   Conventional SCF:        120 shell quartets,        0.0 MB
+     ERI precompute:   6 OpenMP threads
+     ERI throughput:          0 quartets/s  (  6 threads,     0.000 s)
+   Level shift mode: AUTO  (will activate 0.20 Ha if not converged in 100 iters)
+   DIIS: pruned  1 oldest vector(s) (B cond ratio   5.914E+004)
+   DIIS: pruned  2 oldest vector(s) (B cond ratio   4.908E+006)
+   DIIS: pruned  3 oldest vector(s) (B cond ratio   2.645E+008)
+   SCF converged in    7 iter  (dE=-1.705E-13, dP= 4.579E-09, |g|= 5.545E-09)
+     ERI gradient:   6 threads,     15 bra pairs
+   Step time      0.0 s: SCF      0.0, gradient     0.0 s
+
+   OptStep     Energy       dE       max|g|    rms(g)    max|dx|   rms(dx)
+    3      -74.96584126  -2.13E-04  3.44E-03  2.13E-03  2.92E-02  1.64E-02
+                                      no        no        no        no 
+     [geo0003]
+     H1          0.01623928   -0.00000000   -0.01291720
+     O2         -0.03281104    0.00000000    0.97540502
+     H3          0.93631201    0.00000000    1.17537319
+
+   --- Step    4 ---
+   SCF start: the 5 orbitals of the last step orthonormalized (C^T S C 0.995 - 1.006),      10.00000 electrons at this geometry (N = 10)
+   Conventional SCF:        120 shell quartets,        0.0 MB
+     ERI precompute:   6 OpenMP threads
+     ERI throughput:          0 quartets/s  (  6 threads,     0.000 s)
+   Level shift mode: AUTO  (will activate 0.20 Ha if not converged in 100 iters)
+   DIIS: pruned  1 oldest vector(s) (B cond ratio   4.057E+007)
+   DIIS: pruned  3 oldest vector(s) (B cond ratio   1.250E+008)
+   DIIS: pruned  4 oldest vector(s) (B cond ratio   2.765E+005)
+   SCF converged in    7 iter  (dE=-4.263E-14, dP= 7.547E-10, |g|= 1.046E-09)
+     ERI gradient:   6 threads,     15 bra pairs
+   Step time      0.0 s: SCF      0.0, gradient     0.0 s
+
+   OptStep     Energy       dE       max|g|    rms(g)    max|dx|   rms(dx)
+    4      -74.96590311  -6.19E-05  1.63E-03  8.54E-04  1.49E-02  8.38E-03
+                                      no        no        no        no 
+     [geo0004]
+     H1          0.00905748   -0.00000000   -0.01666262
+     O2         -0.02745716    0.00000000    0.97125961
+     H3          0.93813995    0.00000000    1.18326402
+
+   --- Step    5 ---
+   SCF start: the 5 orbitals of the last step orthonormalized (C^T S C 0.999 - 1.001),      10.00000 electrons at this geometry (N = 10)
+   Conventional SCF:        120 shell quartets,        0.0 MB
+     ERI precompute:   6 OpenMP threads
+     ERI throughput:          0 quartets/s  (  6 threads,     0.000 s)
+   Level shift mode: AUTO  (will activate 0.20 Ha if not converged in 100 iters)
+   DIIS: pruned  1 oldest vector(s) (B cond ratio   1.559E+006)
+   DIIS: pruned  2 oldest vector(s) (B cond ratio   8.660E+007)
+   DIIS: pruned  3 oldest vector(s) (B cond ratio   6.146E+008)
+   SCF converged in    7 iter  (dE=-2.842E-14, dP= 2.282E-10, |g|= 6.789E-10)
+     ERI gradient:   6 threads,     15 bra pairs
+   Step time      0.0 s: SCF      0.0, gradient     0.0 s
+
+   OptStep     Energy       dE       max|g|    rms(g)    max|dx|   rms(dx)
+    5      -74.96590700  -3.89E-06  1.19E-04  7.09E-05  2.23E-03  1.27E-03
+                                      yes       yes       no        no 
+     [geo0005]
+     H1          0.01000977   -0.00000000   -0.01665039
+     O2         -0.02863605   -0.00000000    0.97217240
+     H3          0.93836654    0.00000000    1.18233900
+
+   --- Step    6 ---
+   SCF start: the 5 orbitals of the last step orthonormalized (C^T S C 1.000 - 1.000),      10.00000 electrons at this geometry (N = 10)
+   Conventional SCF:        120 shell quartets,        0.0 MB
+     ERI precompute:   6 OpenMP threads
+     ERI throughput:          0 quartets/s  (  6 threads,     0.000 s)
+   Level shift mode: AUTO  (will activate 0.20 Ha if not converged in 100 iters)
+   DIIS: pruned  1 oldest vector(s) (B cond ratio   3.056E+005)
+   DIIS: pruned  2 oldest vector(s) (B cond ratio   8.151E+007)
+   DIIS: pruned  3 oldest vector(s) (B cond ratio   3.415E+009)
+   SCF converged in    7 iter  (dE=-2.842E-14, dP= 1.944E-11, |g|= 2.608E-11)
+     ERI gradient:   6 threads,     15 bra pairs
+   Step time      0.0 s: SCF      0.0, gradient     0.0 s
+
+   OptStep     Energy       dE       max|g|    rms(g)    max|dx|   rms(dx)
+    6      -74.96590703  -2.25E-08  6.41E-06  3.49E-06  1.64E-04  9.05E-05
+                                      yes       yes       yes       yes
+     [geo0006]
+     H1          0.01005826   -0.00000000   -0.01656365
+     O2         -0.02861271    0.00000000    0.97215433
+     H3          0.93829471    0.00000000    1.18227033
+
+   ======================================================
+   Point group C2v kept; largest non-symmetric part removed from a gradient:  7.07E-15 Ha/bohr (step 2)
+   Optimization converged in    6 steps.
+
+   Optimized Geometry (Bohr):
+   -----------------------------------------------
+    Atom      X            Y            Z
+   -----------------------------------------------
+   H1         0.01900736  -0.00000000  -0.03130077
+   O2        -0.05407019   0.00000000   1.83710543
+   H3         1.77312002   0.00000000   2.23416712
+   -----------------------------------------------
+
+   Optimized Geometry (Angstrom):
+   -----------------------------------------------
+    Atom      X            Y            Z
+   -----------------------------------------------
+   H1         0.01005826  -0.00000000  -0.01656365
+   O2        -0.02861271   0.00000000   0.97215433
+   H3         0.93829471   0.00000000   1.18227033
+   -----------------------------------------------
+
+   Final energy:     -74.965907025867
+
+   Optimized Z-matrix:
+   %gz
+   H1      
+   O2       H1          0.989474
+   H3       O2          0.989474 H1          100.0204
+
+   Checkpoint written: h2o.chk
+   Optimization time:      0.016 s  (6 steps, converged; 0.003 s per step)
+
+ Date:01/12/2026                        Time:23:44:26.05
+
+
+   Point group after optimization: C2v  (unchanged)
+
+ --- Section 7: Output & Properties ---
+   Computing overlap integrals (S)...
+     S trace     =     7.0000000000
+     S max |el|  =     1.0000000000
+     S min diag  =     1.0000000000
+     S max diag  =     1.0000000000
+   Computing kinetic energy integrals (T)...
+     T trace     =    38.9169309691
+     T max |el|  =    29.0031999455
+     T min diag  =     0.7597047370
+     T max diag  =    29.0031999455
+   Computing nuclear attraction integrals (V)...
+     V trace     =  -113.3390065908
+     V max |el|  =    61.6880681344
+     V min diag  =   -61.6880681344
+     V max diag  =    -5.7154148285
+   Assembling H_core = T + V_nuc...
+     H trace     =   -74.4220756217
+     H max |el|  =    32.6848681888
+     H min diag  =   -32.6848681888
+     H max diag  =    -4.9557100915
+   Reusing SCF from last optimization step.
+
+   Final energies:
+     Electronic energy:     -83.871831079114
+     Nuclear repulsion:       8.905924053247
+     Total energy:          -74.965907025867
+
+   Mulliken Population Analysis
+   ================================================
+    Atom    Element    Population     Charge
+   ------------------------------------------------
+       1      H       0.834838    0.165162
+       2      O       8.330324   -0.330324
+       3      H       0.834838    0.165162
+   ------------------------------------------------
+   Total electrons:    10.000000
+   ================================================
+
+   Electric Dipole Moment
+   ================================================
+   Nuclear    (au):     1.359566   -0.000000   16.899710
+   Electronic (au):    -0.828008    0.000000  -17.311286
+   Total      (au):     0.531558    0.000000   -0.411576
+   |mu|       (au):     0.672271
+   |mu|    (Debye):     1.708742
+   ================================================
+   Section 7 time:      0.000 s
+
+ =======================================================
+  StudDFT run completed.
+
+  No warnings.
+
+  Wall time:      0.125 seconds = 0 h 00 min 00 s
+  Peak memory:     0.012 GiB  (memory budget 3.53 GiB, the default 85 %)
+ =======================================================
+
+
+ Date:01/12/2026                        Time:23:44:26.05
+

@@ -46,12 +46,8 @@
 %job     irc
 %charge  0
 %mult    1
-%read_hess test_v072_hcn_tsfreq_ts.hess
+%read_geohess 05c_hcn_ts_search_ts.hess
 %irc_step      0.15
 %irc_maxpoints 40
 %irc_direction both
-%geom angstrom
-C   -0.55  -0.20   0.00
-N    0.55  -0.20   0.00
-H    0.00   0.95   0.00
-*end
+

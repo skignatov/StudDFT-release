@@ -43,8 +43,8 @@
 %rt_pc_maxiter 4
 %rt_wmax  1.2
 %rt_print_every 2500
-%geom angstrom
+%geo
 O    0.000000    0.000000    0.117300
 H    0.000000    0.757200   -0.469200
 H    0.000000   -0.757200   -0.469200
-*end
+

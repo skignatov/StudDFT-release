@@ -1,0 +1,9 @@
+%method hf
+%basis  sto-3g
+%job    opt
+%geo
+H1
+O2 H1 0.95
+H3 O2 0.95 H1  104.5
+
+

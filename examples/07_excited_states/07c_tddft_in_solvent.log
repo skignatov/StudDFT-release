@@ -1,0 +1,408 @@
+
+ =======================================================
+                     S t u d D F T
+          Educational Quantum Chemistry Program
+                Version 1.87.0 (2026-11-30)
+                     Full Edition
+ =======================================================
+  HF / DFT / MP2  |  RHF/UHF  |  RKS/UKS  |  ECP
+  Geometry Optimization  |  Hessian & Frequencies
+ =======================================================
+
+ Date:22/12/2026                        Time:15:35:12.40
+
+ Host           : Q10
+ Work directory : D:\Projects\StudDFT\StudDFT-release\examples\07_excited_states
+ OpenMP enabled:   6 threads (OMP_NUM_THREADS)
+
+ --- Section 1: Input & Setup ---
+
+ Reading input from: 07c_tddft_in_solvent.inp
+
+ --- Input file echo ---------------------------------------
+   | ! ======================================================================
+   | ! test_v094_h2o_tddft_pcm -- TDDFT + PCM (LR solvent response)
+   | !
+   | ! Water B3LYP/STO-3G in C-PCM water, 3 singlets + 3 triplets,
+   | ! NONEQUILIBRIUM solvation (default): the response kernel is built at
+   | ! the optical permittivity eps_inf = n^2 = 1.7756 (solvent table),
+   | ! the ground state at the static eps = 78.3553.
+   | !
+   | ! Reference (v0.94.0, 1 thread, reference BLAS; confirmed under the
+   | ! v0.95.0 per-quartet HRR dispatch: ground state and all six
+   | ! excitation energies reproduce at print precision.  The TRIPLET
+   | ! per-state E_total values move in the 7th decimal with ERI
+   | ! routing -- the finite-difference cross-spin kernel amplifies
+   | ! last-bit input changes; the E_exc references below stand):
+   | !   PCM ground state:  Total energy  -75.281981388350
+   | !   LR-PCM solvent response: NONEQUILIBRIUM (eps_dyn = 1.7756)
+   | !   Singlets, E_exc (Ha):  0.438448   0.520641   0.542005
+   | !   Triplets, E_exc (Ha):  0.366400   0.449967   0.474500
+   | !
+   | ! Physics checks encoded by these numbers:
+   | !   * the singlet kernel is STABILIZING relative to the pure
+   | !     orbital-shift picture (Kpcm diagonal < 0);
+   | !   * triplets carry NO direct solvent-response kernel (spin-summed
+   | !     transition charge density vanishes) -- they shift from the gas
+   | !     values (0.355902 / 0.438423 / 0.466438, test_v087) only through
+   | !     the PCM ground-state orbitals;
+   | !   * with %eps 1.00001 and %eps_optical 1.00001 all six excitation
+   | !     energies collapse to the gas values of test_v087 exactly at
+   | !     print precision;
+   | !   * %tddft_pcm equilibrium (kernel at the static eps) lowers the
+   | !     singlets further: 0.438295 / 0.520593 / 0.539968 Ha;
+   | !   * %tddft_selftest on cross-checks the assembled (A+B) column,
+   | !     INCLUDING the PCM kernel, against an independent AO-side
+   | !     response build to machine precision (~2e-14).
+   | ! ======================================================================
+   | %method  B3LYP
+   | %basis   sto-3g
+   | %job     energy
+   | %charge  0
+   | %mult    1
+   | %tddft   3
+   | %tddft_multiplicity both
+   | %pcm     cpcm
+   | %solvent water
+   | %geo
+   | O    0.000000    0.000000    0.117300
+   | H    0.000000    0.757200   -0.469200
+   | H    0.000000   -0.757200   -0.469200
+   | 
+ -----------------------------------------------------------
+
+ Input parsed successfully.
+
+   Job type:         Single Point
+   Method:           B3LYP
+   PCM solvent:      water (eps=   1.000)
+   Basis set:        sto-3g
+   Spin treatment:   Restricted
+   Charge:              0
+   Multiplicity:        1
+   Atoms:               3
+   Angular functions: Cartesian
+   SCF converger:    DIIS
+   SCF max iter:        150
+   SCF level shift:  AUTO  (activates 0.2 Ha after 100 non-converged iters)
+
+   Molecular Geometry (Angstroems):
+   -----------------------------------------------
+    Atom      X            Y            Z
+   -----------------------------------------------
+    O1         0.00000000   0.00000000   0.11730000
+    H2         0.00000000   0.75720000  -0.46920000
+    H3         0.00000000  -0.75720000  -0.46920000
+
+   Memory budget  : 2.04 GiB (85 % of the 2.40 GiB available: GlobalMemoryStatusEx AvailPhys; %maxmem sets it)
+
+ Setting up method...
+   Functional:       B3LYP
+   Class:            Hybrid
+   HF exchange:       20.00 %
+   XC components:
+     id= 101  weight=  0.0800
+     id= 102  weight=  0.7200
+     id= 201  weight=  0.1900
+     id= 203  weight=  0.8100
+
+ Building molecule...
+   Molecule built successfully.
+
+ =============================================
+  MOLECULE SUMMARY
+ =============================================
+   Number of atoms:            3
+   Number of shells:           5
+   Cartesian basis fns:        7
+   Primitive Gaussians:       15
+   Total electrons:           10
+   Alpha electrons:            5
+   Beta electrons:             5
+   Charge:                   0
+   Multiplicity:             1
+
+   Shell details:
+   Shell  Atom  L  NPrim  NBF  IBF_start
+   -----------------------------------------------
+       1     1   s     3    1       1
+       2     1   s     3    1       2
+       3     1   p     3    3       3
+       4     2   s     3    1       6
+       5     3   s     3    1       7
+ =============================================
+   Point group: C2v   (atom-match deviation  1.75E-16 bohr)
+
+ --- ERI kernels: per-class HRR dispatch (auto, v0.95.0)
+     quartet routing: 100.0 % contraction-first,   0.0 % per-primitive (by class census)
+
+ --- PCM activated: C-PCM  (eps =   78.355)
+
+ --- PCM cavity ---
+   Model:                 C-PCM
+   Solvent:               water (epsilon =    78.3553)
+   f(epsilon) = (eps-1)/eps =     0.9872
+   Bondi radius scaling:      1.2000
+   Lebedev points/sphere:    110
+   Switching width:           0.2000 bohr
+   Drop threshold:          1.00E-03
+
+   Per-atom van der Waals (scaled) radii:
+     idx   element          R_eff (bohr)   R_eff (A)
+      1   O                   3.4469      1.8240
+      2   H                   2.7212      1.4400
+      3   H                   2.7212      1.4400
+
+   Cavity discretization:
+     Tesserae:                159 kept of      330 total
+     Raw surface area:       335.4061 bohr^2
+     Effective area:         161.4737 bohr^2  (  48.143 %)
+                              45.2172 A^2
+
+ Initializing precomputed tables...
+   Precomputed tables initialized.
+     LMAX_WORK     =   6
+     BOYS_NMAX     =  28
+     BOYS_NGRID    =   5000
+     TABLE_SIZE    =   58
+
+ =======================================================
+  Section 1 complete. Ready for integral evaluation.
+  Section 1 time:      0.020 s
+    input    0.01, GPU backend    0.00, molecule    0.00, RI-J setup    0.00, rest    0.01
+    data files (basis sets, ECPs): 1 read from disk, 15 requests
+ =======================================================
+
+ --- Section 2: One-Electron Integrals ---
+
+   Computing overlap integrals (S)...
+     S trace     =     7.0000000000
+     S max |el|  =     1.0000000000
+     S min diag  =     1.0000000000
+     S max diag  =     1.0000000000
+   Computing kinetic energy integrals (T)...
+     T trace     =    38.9169309691
+     T max |el|  =    29.0031999455
+     T min diag  =     0.7597047370
+     T max diag  =    29.0031999455
+   Computing nuclear attraction integrals (V)...
+     V trace     =  -113.7413769402
+     V max |el|  =    61.7234678412
+     V min diag  =   -61.7234678412
+     V max diag  =    -5.8341019898
+   Assembling H_core = T + V_nuc...
+     H trace     =   -74.8244459712
+     H max |el|  =    32.7202678956
+     H min diag  =   -32.7202678956
+     H max diag  =    -5.0743972528
+
+   --- Matrix: S (overlap) ---
+       1.0000000   0.2367039   0.0000000   0.0000000   0.0000000   0.0539185   0.0539185
+       0.2367039   1.0000000   0.0000000   0.0000000   0.0000000   0.4744807   0.4744807
+       0.0000000   0.0000000   1.0000000   0.0000000   0.0000000   0.0000000   0.0000000
+       0.0000000   0.0000000   0.0000000   1.0000000   0.0000000   0.3108940  -0.3108940
+       0.0000000   0.0000000   0.0000000   0.0000000   1.0000000  -0.2408073  -0.2408073
+       0.0539185   0.4744807   0.0000000   0.3108940  -0.2408073   1.0000000   0.2516068
+       0.0539185   0.4744807   0.0000000  -0.3108940  -0.2408073   0.2516068   1.0000000
+
+   --- Matrix: T (kinetic) ---
+      29.0031999  -0.1680109   0.0000000   0.0000000   0.0000000  -0.0025235  -0.0025235
+      -0.1680109   0.8081280   0.0000000   0.0000000   0.0000000   0.1283656   0.1283656
+       0.0000000   0.0000000   2.5287312   0.0000000   0.0000000   0.0000000   0.0000000
+       0.0000000   0.0000000   0.0000000   2.5287312   0.0000000   0.2243890  -0.2243890
+       0.0000000   0.0000000   0.0000000   0.0000000   2.5287312  -0.1738037  -0.1738037
+      -0.0025235   0.1283656   0.0000000   0.2243890  -0.1738037   0.7597047   0.0084574
+      -0.0025235   0.1283656   0.0000000  -0.2243890  -0.1738037   0.0084574   0.7597047
+
+   --- Matrix: V (nuclear) ---
+     -61.7234678  -7.4446404   0.0000000   0.0000000   0.0189891  -1.7450960  -1.7450960
+      -7.4446404 -10.1423521   0.0000000   0.0000000   0.2234056  -3.8665390  -3.8665390
+       0.0000000   0.0000000  -9.9859013   0.0000000   0.0000000   0.0000000   0.0000000
+       0.0000000   0.0000000   0.0000000 -10.1419369   0.0000000  -2.2525874   2.2525874
+       0.0189891   0.2234056   0.0000000   0.0000000 -10.0795148   1.8177107   1.8177107
+      -1.7450960  -3.8665390   0.0000000  -2.2525874   1.8177107  -5.8341020  -1.6154909
+      -1.7450960  -3.8665390   0.0000000   2.2525874   1.8177107  -1.6154909  -5.8341020
+
+   --- Matrix: H_core (T+V) ---
+     -32.7202679  -7.6126513   0.0000000   0.0000000   0.0189891  -1.7476195  -1.7476195
+      -7.6126513  -9.3342241   0.0000000   0.0000000   0.2234056  -3.7381733  -3.7381733
+       0.0000000   0.0000000  -7.4571701   0.0000000   0.0000000   0.0000000   0.0000000
+       0.0000000   0.0000000   0.0000000  -7.6132057   0.0000000  -2.0281984   2.0281984
+       0.0189891   0.2234056   0.0000000   0.0000000  -7.5507836   1.6439070   1.6439070
+      -1.7476195  -3.7381733   0.0000000  -2.0281984   1.6439070  -5.0743973  -1.6070335
+      -1.7476195  -3.7381733   0.0000000   2.0281984   1.6439070  -1.6070335  -5.0743973
+
+ =======================================================
+  Section 2 complete. S, T, V, H_core computed.
+  Section 2 time:      0.002 s
+ =======================================================
+
+ --- Building DFT integration grid ---
+   Grid               : standard (default)
+   Radial scheme      : Mura-Knowles Log3
+   Radial points/atom : 75
+   Angular scheme     : Lebedev, pruned (3 tiers, r/R_BS)
+   Angular sizes      : 110 / 302 / 590
+   Becke size adj.    : none (standard Becke)
+   Grid points (total): 64280
+   Point order        : Hilbert curve; 118 points with |w| < 1.0E-18 dropped
+
+ --- Section 3: SCF ---
+   Nuclear repulsion energy:          9.1895337626
+   XC functional:             B3LYP
+   Initial Fock matrix:       core Hamiltonian
+   Conventional SCF:        120 shell quartets,        0.0 MB
+     ERI precompute:   6 OpenMP threads
+     ERI throughput:          0 quartets/s  (  6 threads,     0.000 s)
+   Precomputing tessera-AO integrals:      159 tesserae x      7 basis functions...
+
+   C-PCM single-layer matrix diagnostics:
+     S diagonal   min/max:       3.111443 /      11.078634
+     S max |off-diagonal|:        3.871164
+   PCM activated: V_pcm will be added to F at every iteration.
+     Number of tesserae:      159
+   Level shift mode: AUTO  (will activate 0.20 Ha if not converged in 100 iters)
+
+   Starting SCF iterations...
+   ------------------------------------------------------------------------
+    Iter       E(total)         dE          max(dP)     ||FPS-SPF||  DIIS
+   ------------------------------------------------------------------------
+      1      -73.5855280907    4.458E+01    1.093E+00    1.026E+00   no
+             PCM: G_pol=     -0.0666474353  q_sum=      0.0011080702  G_nuc_q=      0.0616863452
+      2      -74.7531650550   -1.168E+00    4.575E-01    7.883E-01   yes
+             PCM: G_pol=     -0.0079751189  q_sum=     -0.0063047153  G_nuc_q=     -0.0363289358
+      3      -75.2789209256   -5.258E-01    2.749E-02    4.408E-02   yes
+             PCM: G_pol=     -0.0043532307  q_sum=     -0.0021492944  G_nuc_q=      0.0115422908
+      4      -75.2804535527   -1.533E-03    2.533E-03    3.757E-03   yes
+             PCM: G_pol=     -0.0053715214  q_sum=     -0.0019610902  G_nuc_q=      0.0137241762
+   DIIS: pruned  1 oldest vector(s) (B cond ratio   3.516E+009)
+      5      -75.2804651711   -1.162E-05    5.566E-05    6.383E-05   yes
+             PCM: G_pol=     -0.0054743790  q_sum=     -0.0019437943  G_nuc_q=      0.0139274189
+   DIIS: pruned  2 oldest vector(s) (B cond ratio   2.371E+009)
+      6      -75.2804651752   -4.107E-09    1.985E-06    3.738E-06   yes
+             PCM: G_pol=     -0.0054764023  q_sum=     -0.0019434580  G_nuc_q=      0.0139312292
+   DIIS: pruned  4 oldest vector(s) (B cond ratio   2.601E+006)
+      7      -75.2804651752   -9.237E-12    1.244E-07    9.809E-08   yes
+             PCM: G_pol=     -0.0054763167  q_sum=     -0.0019434711  G_nuc_q=      0.0139310489
+   DIIS: pruned  5 oldest vector(s) (B cond ratio   2.899E+007)
+      8      -75.2804651752    2.842E-14    2.335E-09    1.887E-09   yes
+             PCM: G_pol=     -0.0054763191  q_sum=     -0.0019434706  G_nuc_q=      0.0139310531
+   Checkpoint written: 07c_tddft_in_solvent.chk
+   SCF converged in    8 iter  (dE= 2.842E-14, dP= 2.335E-09, |g|= 1.887E-09)
+   ----------------------------------------------------------
+
+   Final energies:
+     Electronic energy:     -84.483929991001
+     XC energy:              -7.600798184903
+     Nuclear repulsion:       9.189533762640
+     PCM G_pol:              -0.005476319106
+     PCM 0.5 q^T V_nuc:       0.013931053113
+     sum(q):                 -0.001943470634   (Gauss-law: ~ -charge*(eps-1)/eps)
+     Total energy:          -75.280465175248
+
+   Orbital energies:
+        1:  -18.82197722 occ
+        2:   -0.92616423 occ
+        3:   -0.43450285 occ
+        4:   -0.22760203 occ
+        5:   -0.13940494 occ
+        6:    0.36980978 vir
+        7:    0.48340666 vir
+
+ --- TDDFT: Excited States (Linear Response) ---
+   Active space: nocc = 5,  nvir = 2,  dimension nocc*nvir = 10
+   Dense-solver dimension nocc*nvir = 10;  peak working set        0.0 MB
+     (of which the dense (A+-B)/kernel block is        0.0 MB;
+      the AO ERI store is separate -- see %eri_memory_limit_mb)
+     memory budget     2093.1 MB left (%maxmem)
+   Theory: full TDDFT (RPA-type Casida equations)
+   Kernel:   B3LYP,  exact-exchange fraction c_HF =  0.200
+   Adiabatic approximation; length-gauge oscillator strengths.
+   Computing and storing AO ERIs...
+   Conventional SCF:        120 shell quartets,        0.0 MB
+     ERI precompute:   6 OpenMP threads
+     ERI throughput:          0 quartets/s  (  6 threads,     0.000 s)
+   AO->MO transformation, (ia|jb) block...
+   AO->MO transformation, (ij|ab) block...
+   LR-PCM solvent response: NONEQUILIBRIUM (eps_dyn =   1.7756)
+   [tddft-phase] AO ERIs + MO transforms:      0.00 s
+   XC kernel block (singlet, analytic closed-shell route), batched...
+     XC cache:    63046 active pts of    64280, avg sig bfs:    6/   7 (0.45 GiB)
+   XC kernel: rank-1 amplitude fast path (cache built once,    63046 active pts)
+   [tddft-phase] kernel batches (J/K/fxc):      0.18 s
+   [tddft-phase] matrix assembly:      0.00 s
+
+   Singlet excited states:
+   -----------------------------------------------------------------------------
+   State    E_exc (Ha)    E_exc (eV)   lambda (nm)     f_osc       E_total (Ha)
+   -----------------------------------------------------------------------------
+       1      0.438811       11.9406         103.8     0.00254      -74.8416545272
+         HOMO   (MO 5) -> LUMO -1.0011
+       2      0.520569       14.1654          87.5     0.00000      -74.7598959985
+         HOMO   (MO 5) -> LUMO+1  1.0001
+       3      0.542408       14.7597          84.0     0.06421      -74.7380569282
+         HOMO-1 (MO 4) -> LUMO -0.9824
+   -----------------------------------------------------------------------------
+   [tddft-phase] diagonalization + report:      0.00 s
+   XC kernel cross-spin block (f_ud, spin-resolved route), batched...
+     batch   1 /   1 done,      2.0 s elapsed, ~      0.0 s remaining
+
+   Triplet excited states:
+   -----------------------------------------------------------------------------
+   State    E_exc (Ha)    E_exc (eV)   lambda (nm)     f_osc       E_total (Ha)
+   -----------------------------------------------------------------------------
+       1      0.367690       10.0054         123.9     0.00000      -74.9127747314
+         HOMO   (MO 5) -> LUMO  1.0008
+       2      0.452897       12.3240         100.6     0.00000      -74.8275676875
+         HOMO-1 (MO 4) -> LUMO -0.9930
+       3      0.475255       12.9323          95.9     0.00000      -74.8052106196
+         HOMO   (MO 5) -> LUMO+1  1.0004
+   -----------------------------------------------------------------------------
+   (Triplet oscillator strengths are spin-forbidden and reported as 0.)
+
+   TDDFT section finished.
+
+ --- Section 7: Output & Properties ---
+
+   Final energies:
+     Electronic energy:     -84.469998937888
+     Nuclear repulsion:       9.189533762640
+     Total energy:          -75.280465175248
+
+   Grid-quality check (density integration):
+     Integrated N_e:          9.9999999142   (exact = 10.0)
+     Deviation:          -8.58225E-08   (  -8.582E-07 %)
+
+   Mulliken Population Analysis
+   ================================================
+    Atom    Element    Population     Charge
+   ------------------------------------------------
+       1      O       8.392334   -0.392334
+       2      H       0.803833    0.196167
+       3      H       0.803833    0.196167
+   ------------------------------------------------
+   Total electrons:    10.000000
+   ================================================
+
+   Electric Dipole Moment
+   ================================================
+   Nuclear    (au):     0.000000    0.000000    0.000000
+   Electronic (au):    -0.000000   -0.000000   -0.692413
+   Total      (au):    -0.000000   -0.000000   -0.692413
+   |mu|       (au):     0.692413
+   |mu|    (Debye):     1.759938
+   ================================================
+   Section 7 time:      0.001 s
+
+ =======================================================
+  StudDFT run completed.
+
+  No warnings.
+
+  Wall time:      2.347 seconds = 0 h 00 min 02 s
+  Peak memory:     0.464 GiB  (memory budget 2.04 GiB, the default 85 %)
+ =======================================================
+
+
+ Date:22/12/2026                        Time:15:35:14.75
+

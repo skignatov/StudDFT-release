@@ -1,0 +1,432 @@
+
+ =======================================================
+                     S t u d D F T
+          Educational Quantum Chemistry Program
+                Version 1.87.0 (2026-11-30)
+                     Full Edition
+ =======================================================
+  HF / DFT / MP2  |  RHF/UHF  |  RKS/UKS  |  ECP
+  Geometry Optimization  |  Hessian & Frequencies
+ =======================================================
+
+ Date:22/12/2026                        Time:15:35:14.82
+
+ Host           : Q10
+ Work directory : D:\Projects\StudDFT\StudDFT-release\examples\07_excited_states
+ OpenMP enabled:   6 threads (OMP_NUM_THREADS)
+
+ --- Section 1: Input & Setup ---
+
+ Reading input from: 07d_rt_tddft_absorption.inp
+
+ --- Input file echo ---------------------------------------
+   | ! ======================================================================
+   | ! test_v1101_h2o_b3lyp_rt_kick -- RT-TDDFT ladder step 3 for a GLOBAL
+   | ! HYBRID: complex exchange (c_HF = 0.2) and the XC quadrature drive the
+   | ! same trajectory; the kick spectrum must reproduce the Casida B3LYP
+   | ! states.  Kick along y (b2 states) -- the strongest transition of the
+   | ! spectrum plus a weaker neighbor that probes the Lorentzian-overlap
+   | ! systematics.
+   | !
+   | ! H2O/B3LYP/STO-3G, %grid 1 (SAME grid in the Casida kernel and the RT
+   | ! propagation -- consistent two-road comparison), kick kappa = 1e-3,
+   | ! 5000 steps of dt = 0.2 (T = 1000 au), gamma = 0.006 (gamma*T = 6),
+   | ! %rt_pc_maxiter 4 (dt = 0.2 + strong kick wants ~3-4 PC iterations).
+   | !
+   | ! Reference (v1.10.1, 1 thread, reference BLAS; ~2 min propagation):
+   | !   SCF total energy (grid 1):   -75.296239718632
+   | !   RT self-check |dE|:           ~3e-14
+   | !   Casida y-polarized states:
+   | !     state 4:  w = 0.657841 Ha,  f = 0.06172
+   | !     state 5:  w = 0.791973 Ha,  f = 0.94430
+   | !   RT peaks (kick along y):
+   | !     w = 0.65805 Ha,  f-contribution = 0.063842   (dw = +2.1e-4,
+   | !         df = +3.4 % -- the tail of the 15x stronger neighbor at
+   | !         gamma/separation ~ 0.045 adds (gamma/D)^2-class height;
+   | !         documented Lorentzian-overlap systematics)
+   | !     w = 0.79195 Ha,  f-contribution = 0.944004   (dw = -2.3e-5 Ha,
+   | !         df = -0.03 % -- the hybrid oracle lands)
+   | !   Post-kick energy conservation: max |E(t)-E(0)| ~ 9.2e-11 Ha over
+   | !   5000 steps with complex K + XC.
+   | ! ======================================================================
+   | %method  B3LYP
+   | %basis   sto-3g
+   | %grid    1
+   | %job     energy
+   | %charge  0
+   | %mult    1
+   | %scf_ptol 1e-9
+   | %tddft   6
+   | %rt_tddft 5000
+   | %rt_dt    0.2
+   | %rt_kick  0.001
+   | %rt_kick_dir y
+   | %rt_gamma 0.006
+   | %rt_pc_maxiter 4
+   | %rt_wmax  1.2
+   | %rt_print_every 2500
+   | %geo
+   | O    0.000000    0.000000    0.117300
+   | H    0.000000    0.757200   -0.469200
+   | H    0.000000   -0.757200   -0.469200
+   | 
+ -----------------------------------------------------------
+
+ Input parsed successfully.
+
+   Job type:         Single Point
+   Method:           B3LYP
+   Basis set:        sto-3g
+   Spin treatment:   Restricted
+   Charge:              0
+   Multiplicity:        1
+   Atoms:               3
+   Angular functions: Cartesian
+   SCF converger:    DIIS
+   SCF max iter:        150
+   SCF level shift:  AUTO  (activates 0.2 Ha after 100 non-converged iters)
+   RT-TDDFT:         5000 steps x   0.2000 au  (   24.1888 fs)
+     Propagator:     exponential midpoint (2nd-order Magnus)
+
+   Molecular Geometry (Angstroems):
+   -----------------------------------------------
+    Atom      X            Y            Z
+   -----------------------------------------------
+    O1         0.00000000   0.00000000   0.11730000
+    H2         0.00000000   0.75720000  -0.46920000
+    H3         0.00000000  -0.75720000  -0.46920000
+
+   Memory budget  : 2.05 GiB (85 % of the 2.42 GiB available: GlobalMemoryStatusEx AvailPhys; %maxmem sets it)
+
+ Setting up method...
+   Functional:       B3LYP
+   Class:            Hybrid
+   HF exchange:       20.00 %
+   XC components:
+     id= 101  weight=  0.0800
+     id= 102  weight=  0.7200
+     id= 201  weight=  0.1900
+     id= 203  weight=  0.8100
+
+ Building molecule...
+   Molecule built successfully.
+
+ =============================================
+  MOLECULE SUMMARY
+ =============================================
+   Number of atoms:            3
+   Number of shells:           5
+   Cartesian basis fns:        7
+   Primitive Gaussians:       15
+   Total electrons:           10
+   Alpha electrons:            5
+   Beta electrons:             5
+   Charge:                   0
+   Multiplicity:             1
+
+   Shell details:
+   Shell  Atom  L  NPrim  NBF  IBF_start
+   -----------------------------------------------
+       1     1   s     3    1       1
+       2     1   s     3    1       2
+       3     1   p     3    3       3
+       4     2   s     3    1       6
+       5     3   s     3    1       7
+ =============================================
+   Point group: C2v   (atom-match deviation  1.75E-16 bohr)
+
+ --- ERI kernels: per-class HRR dispatch (auto, v0.95.0)
+     quartet routing: 100.0 % contraction-first,   0.0 % per-primitive (by class census)
+
+ Initializing precomputed tables...
+   Precomputed tables initialized.
+     LMAX_WORK     =   6
+     BOYS_NMAX     =  28
+     BOYS_NGRID    =   5000
+     TABLE_SIZE    =   58
+
+ =======================================================
+  Section 1 complete. Ready for integral evaluation.
+  Section 1 time:      0.008 s
+    input    0.01, GPU backend    0.00, molecule    0.00, RI-J setup    0.00, rest    0.00
+    data files (basis sets, ECPs): 1 read from disk, 15 requests
+ =======================================================
+
+ --- Section 2: One-Electron Integrals ---
+
+   Computing overlap integrals (S)...
+     S trace     =     7.0000000000
+     S max |el|  =     1.0000000000
+     S min diag  =     1.0000000000
+     S max diag  =     1.0000000000
+   Computing kinetic energy integrals (T)...
+     T trace     =    38.9169309691
+     T max |el|  =    29.0031999455
+     T min diag  =     0.7597047370
+     T max diag  =    29.0031999455
+   Computing nuclear attraction integrals (V)...
+     V trace     =  -113.7413769402
+     V max |el|  =    61.7234678412
+     V min diag  =   -61.7234678412
+     V max diag  =    -5.8341019898
+   Assembling H_core = T + V_nuc...
+     H trace     =   -74.8244459712
+     H max |el|  =    32.7202678956
+     H min diag  =   -32.7202678956
+     H max diag  =    -5.0743972528
+
+   --- Matrix: S (overlap) ---
+       1.0000000   0.2367039   0.0000000   0.0000000   0.0000000   0.0539185   0.0539185
+       0.2367039   1.0000000   0.0000000   0.0000000   0.0000000   0.4744807   0.4744807
+       0.0000000   0.0000000   1.0000000   0.0000000   0.0000000   0.0000000   0.0000000
+       0.0000000   0.0000000   0.0000000   1.0000000   0.0000000   0.3108940  -0.3108940
+       0.0000000   0.0000000   0.0000000   0.0000000   1.0000000  -0.2408073  -0.2408073
+       0.0539185   0.4744807   0.0000000   0.3108940  -0.2408073   1.0000000   0.2516068
+       0.0539185   0.4744807   0.0000000  -0.3108940  -0.2408073   0.2516068   1.0000000
+
+   --- Matrix: T (kinetic) ---
+      29.0031999  -0.1680109   0.0000000   0.0000000   0.0000000  -0.0025235  -0.0025235
+      -0.1680109   0.8081280   0.0000000   0.0000000   0.0000000   0.1283656   0.1283656
+       0.0000000   0.0000000   2.5287312   0.0000000   0.0000000   0.0000000   0.0000000
+       0.0000000   0.0000000   0.0000000   2.5287312   0.0000000   0.2243890  -0.2243890
+       0.0000000   0.0000000   0.0000000   0.0000000   2.5287312  -0.1738037  -0.1738037
+      -0.0025235   0.1283656   0.0000000   0.2243890  -0.1738037   0.7597047   0.0084574
+      -0.0025235   0.1283656   0.0000000  -0.2243890  -0.1738037   0.0084574   0.7597047
+
+   --- Matrix: V (nuclear) ---
+     -61.7234678  -7.4446404   0.0000000   0.0000000   0.0189891  -1.7450960  -1.7450960
+      -7.4446404 -10.1423521   0.0000000   0.0000000   0.2234056  -3.8665390  -3.8665390
+       0.0000000   0.0000000  -9.9859013   0.0000000   0.0000000   0.0000000   0.0000000
+       0.0000000   0.0000000   0.0000000 -10.1419369   0.0000000  -2.2525874   2.2525874
+       0.0189891   0.2234056   0.0000000   0.0000000 -10.0795148   1.8177107   1.8177107
+      -1.7450960  -3.8665390   0.0000000  -2.2525874   1.8177107  -5.8341020  -1.6154909
+      -1.7450960  -3.8665390   0.0000000   2.2525874   1.8177107  -1.6154909  -5.8341020
+
+   --- Matrix: H_core (T+V) ---
+     -32.7202679  -7.6126513   0.0000000   0.0000000   0.0189891  -1.7476195  -1.7476195
+      -7.6126513  -9.3342241   0.0000000   0.0000000   0.2234056  -3.7381733  -3.7381733
+       0.0000000   0.0000000  -7.4571701   0.0000000   0.0000000   0.0000000   0.0000000
+       0.0000000   0.0000000   0.0000000  -7.6132057   0.0000000  -2.0281984   2.0281984
+       0.0189891   0.2234056   0.0000000   0.0000000  -7.5507836   1.6439070   1.6439070
+      -1.7476195  -3.7381733   0.0000000  -2.0281984   1.6439070  -5.0743973  -1.6070335
+      -1.7476195  -3.7381733   0.0000000   2.0281984   1.6439070  -1.6070335  -5.0743973
+
+ =======================================================
+  Section 2 complete. S, T, V, H_core computed.
+  Section 2 time:      0.015 s
+ =======================================================
+
+ --- Building DFT integration grid ---
+   Grid               : coarse
+   Radial scheme      : Mura-Knowles Log3
+   Radial points/atom : 25
+   Angular scheme     : Lebedev, uniform (no pruning)
+   Angular sizes      : 110
+   Becke size adj.    : none (standard Becke)
+   Grid points (total): 8238
+   Point order        : Hilbert curve; 12 points with |w| < 1.0E-18 dropped
+
+ --- Section 3: SCF ---
+   Nuclear repulsion energy:          9.1895337626
+   XC functional:             B3LYP
+   Initial Fock matrix:       core Hamiltonian
+   Conventional SCF:        120 shell quartets,        0.0 MB
+     ERI precompute:   6 OpenMP threads
+     ERI throughput:     120000 quartets/s  (  6 threads,     0.001 s)
+   Level shift mode: AUTO  (will activate 0.20 Ha if not converged in 100 iters)
+
+   Starting SCF iterations...
+   ------------------------------------------------------------------------
+    Iter       E(total)         dE          max(dP)     ||FPS-SPF||  DIIS
+   ------------------------------------------------------------------------
+      1      -73.5186979525    4.465E+01    1.113E+00    1.032E+00   no
+      2      -74.5967537559   -1.078E+00    5.263E-01    8.719E-01   yes
+      3      -75.2735061044   -6.768E-01    2.709E-02    4.719E-02   yes
+      4      -75.2751395201   -1.633E-03    4.103E-03    8.150E-03   yes
+      5      -75.2751873577   -4.784E-05    5.019E-04    1.279E-03   yes
+   DIIS: pruned  2 oldest vector(s) (B cond ratio   2.083E+008)
+      6      -75.2751884544   -1.097E-06    1.151E-04    2.584E-04   yes
+   DIIS: pruned  3 oldest vector(s) (B cond ratio   7.842E+009)
+      7      -75.2751884999   -4.549E-08    2.786E-07    4.923E-07   yes
+   DIIS: pruned  5 oldest vector(s) (B cond ratio   7.148E+009)
+      8      -75.2751884999   -1.421E-13    4.009E-09    6.114E-09   yes
+   DIIS: pruned  5 oldest vector(s) (B cond ratio   2.713E+007)
+      9      -75.2751884999    1.421E-14    1.346E-10    1.583E-10   yes
+   DIIS: pruned  5 oldest vector(s) (B cond ratio   1.978E+005)
+     10      -75.2751884999   -1.421E-14    2.323E-11    3.852E-11   yes
+   Checkpoint written: 07d_rt_tddft_absorption.chk
+   SCF converged in   10 iter  (dE=-1.421E-14, dP= 2.323E-11, |g|= 3.852E-11)
+   ----------------------------------------------------------
+
+   Final energies:
+     Electronic energy:     -84.464722262539
+     XC energy:              -7.594816918729
+     Nuclear repulsion:       9.189533762640
+     Total energy:          -75.275188499899
+
+   Orbital energies:
+        1:  -18.83154333 occ
+        2:   -0.93184013 occ
+        3:   -0.43998221 occ
+        4:   -0.22689335 occ
+        5:   -0.14051046 occ
+        6:    0.35877198 vir
+        7:    0.47499051 vir
+
+ --- TDDFT: Excited States (Linear Response) ---
+   Active space: nocc = 5,  nvir = 2,  dimension nocc*nvir = 10
+   Dense-solver dimension nocc*nvir = 10;  peak working set        0.0 MB
+     (of which the dense (A+-B)/kernel block is        0.0 MB;
+      the AO ERI store is separate -- see %eri_memory_limit_mb)
+     memory budget     2103.4 MB left (%maxmem)
+   Theory: full TDDFT (RPA-type Casida equations)
+   Kernel:   B3LYP,  exact-exchange fraction c_HF =  0.200
+   Adiabatic approximation; length-gauge oscillator strengths.
+   Computing and storing AO ERIs...
+   Conventional SCF:        120 shell quartets,        0.0 MB
+     ERI precompute:   6 OpenMP threads
+     ERI throughput:          0 quartets/s  (  6 threads,     0.000 s)
+   AO->MO transformation, (ia|jb) block...
+   AO->MO transformation, (ij|ab) block...
+   [tddft-phase] AO ERIs + MO transforms:      0.00 s
+   XC kernel block (singlet, analytic closed-shell route), batched...
+     XC cache:     7891 active pts of     8238, avg sig bfs:    6/   7 (0.06 GiB)
+   XC kernel: rank-1 amplitude fast path (cache built once,     7891 active pts)
+   [tddft-phase] kernel batches (J/K/fxc):      0.02 s
+   [tddft-phase] matrix assembly:      0.00 s
+
+   Singlet excited states:
+   -----------------------------------------------------------------------------
+   State    E_exc (Ha)    E_exc (eV)   lambda (nm)     f_osc       E_total (Ha)
+   -----------------------------------------------------------------------------
+       1      0.428232       11.6528         106.4     0.00233      -74.8469565359
+         HOMO   (MO 5) -> LUMO -1.0012
+       2      0.513091       13.9619          88.8     0.00000      -74.7620974061
+         HOMO   (MO 5) -> LUMO+1  1.0002
+       3      0.532958       14.5025          85.5     0.06393      -74.7422306643
+         HOMO-1 (MO 4) -> LUMO -0.9818
+       4      0.656386       17.8612          69.4     0.06023      -74.6188020512
+         HOMO-2 (MO 3) -> LUMO -0.3902
+         HOMO-1 (MO 4) -> LUMO+1  0.9209
+       5      0.791682       21.5428          57.6     0.94398      -74.4835069161
+         HOMO-2 (MO 3) -> LUMO  0.9219
+         HOMO-1 (MO 4) -> LUMO+1  0.3944
+         de-excitation weight sum(Y^2) =  0.0058  (RPA correlation)
+       6      0.987253       26.8645          46.2     0.42314      -74.2879354059
+         HOMO-2 (MO 3) -> LUMO+1 -0.9485
+         de-excitation weight sum(Y^2) =  0.0116  (RPA correlation)
+   -----------------------------------------------------------------------------
+   [tddft-phase] diagonalization + report:      0.00 s
+
+   TDDFT section finished.
+
+ --- RT-TDDFT: Real-Time Propagation (v1.10.2, stage 3) ---
+   Conventional SCF:        120 shell quartets,        0.0 MB
+     ERI precompute:   6 OpenMP threads
+     ERI throughput:          0 quartets/s  (  6 threads,     0.000 s)
+   Steps per trajectory:    5000
+   Time step:               0.2000 au   (total     24.18884 fs)
+   Propagator:          exponential midpoint (2nd-order Magnus, zheev)
+   Predictor-corrector: max  4 iterations, threshold  1.00E-09
+   JK build:            stored ERIs; exact exchange c_HF =  0.2000,
+                        K[Im P] via the general (image-explicit) contraction
+   Delta kick:          kappa =  1.000E-03 au along y  (field-free propagation)
+   Spectrum window:     [  0.0500,  1.2000 ] Ha, dw =  0.00100 Ha
+   Lorentzian damping:  gamma =  6.000E-03 au   (gamma*T =    6.000)
+   Working space:       nmo =    7   nocc =    5
+
+   E(0), drive-free part:       -75.275188499899
+   Reference SCF energy:        -75.275188499899
+   Self-check |dE|:            0.000E+00  (must be ~SCF precision)
+   Dipole mu(0) (au):          -0.00000000   -0.00000000   -0.65970556
+
+   --- Trajectory 1 of 1: delta kick along y ---
+
+     step      t(au)          E(Ha)            dE(Ha)     |dmu|(au)      dN_e     idem    P_ref
+        0      0.000    -75.275186773511   0.000E+00   8.289E-10  -8.88E-15  2.4E-15  1.00000
+     2500    500.000    -75.275186773531  -2.069E-11   3.210E-04   1.85E-12  6.1E-13  1.00000
+     5000   1000.000    -75.275186773551  -3.990E-11   2.368E-04   2.63E-12  1.1E-12  1.00000
+
+   Conservation summary (this trajectory):
+     max |E(t) - E(0)|      :    3.999E-11  Ha
+     max |N_e(t) - N_e|     :    2.675E-12  e
+     max idempotency error  :    1.057E-12
+     max |mu(t) - mu(gs)|   :    3.985E-03  au
+     PC iterations/step     :    3.000   (wall      17.14 s)
+   RT trajectory written to: 07d_rt_tddft_absorption_rt_y.dat
+   Populations written to:   07d_rt_tddft_absorption_rt_y_pop.dat
+
+   RT spectrum written to:   07d_rt_tddft_absorption_rt_spectrum.dat
+
+   Peaks, kick along y (weak-kick linear response == Casida/RPA):
+        w(Ha)      w(eV)      |<0|mu_y|n>|^2   f-contribution
+      0.65661    17.8674       1.42141E-01     6.22213E-02
+      0.68896    18.7476       1.09652E-02     5.03642E-03   (ringing?)
+      0.69578    18.9333       1.04898E-02     4.86577E-03   (ringing?)
+      0.70232    19.1110       1.07204E-02     5.01941E-03   (ringing?)
+      0.70888    19.2897       1.14681E-02     5.41969E-03   (ringing?)
+      0.71534    19.4655       1.27286E-02     6.07020E-03   (ringing?)
+      0.72212    19.6499       1.45299E-02     6.99489E-03   (ringing?)
+      0.79166    21.5421       1.78777E+00     9.43534E-01
+      0.87386    23.7789       9.72116E-03     5.66327E-03   (ringing?)
+
+   RT excitation table (merged over kicked axes):
+     state      w(Ha)      w(eV)          f
+       1      0.65661    17.8674   6.22213E-02
+       2      0.70311    19.1327   2.04576E-02   (ringing?)
+       3      0.71873    19.5577   1.30610E-02   (ringing?)
+       4      0.79166    21.5421   9.43534E-01
+       5      0.87386    23.7789   5.66327E-03   (ringing?)
+     NOTE: not all axes kicked -- f values miss the unkicked polarizations
+           (use %rt_kick_dir xyz for totals).
+     CROSS-CHECK: compare w and f with the Casida (linear-response) state
+     table printed above -- the two routes must agree in the weak-kick limit
+     (positions to ~gamma-limited resolution, f to the Lorentzian-overlap
+     level; dark states are invisible to the kick by definition).
+
+   Total Fock builds this section:    20002
+
+ --- Section 7: Output & Properties ---
+
+   Final energies:
+     Electronic energy:     -84.464722262539
+     Nuclear repulsion:       9.189533762640
+     Total energy:          -75.275188499899
+
+   Grid-quality check (density integration):
+     Integrated N_e:          9.9998901626   (exact = 10.0)
+     Deviation:          -1.09837E-04   (  -1.098E-03 %)
+
+   Mulliken Population Analysis
+   ================================================
+    Atom    Element    Population     Charge
+   ------------------------------------------------
+       1      O       8.367477   -0.367477
+       2      H       0.816262    0.183738
+       3      H       0.816262    0.183738
+   ------------------------------------------------
+   Total electrons:    10.000000
+   ================================================
+
+   Electric Dipole Moment
+   ================================================
+   Nuclear    (au):     0.000000    0.000000    0.000000
+   Electronic (au):     0.000000   -0.000000   -0.659706
+   Total      (au):     0.000000   -0.000000   -0.659706
+   |mu|       (au):     0.659706
+   |mu|    (Debye):     1.676804
+   ================================================
+   Section 7 time:      0.000 s
+
+ =======================================================
+  StudDFT run completed.
+
+  No warnings.
+
+  Wall time:     17.383 seconds = 0 h 00 min 17 s
+  Peak memory:     0.069 GiB  (memory budget 2.05 GiB, the default 85 %)
+ =======================================================
+
+
+ Date:22/12/2026                        Time:15:35:32.18
+
